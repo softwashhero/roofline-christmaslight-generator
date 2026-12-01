@@ -37,7 +37,10 @@ app.post('/generate-lights', upload.fields([
     const maskFile = req.files.mask ? req.files.mask[0] : null;
 
     const form = new FormData();
-    form.append('model', model || 'gpt-image-1.5');
+    // Model is set server-side so retired model names in the browser page
+    // can't break things. To switch models later, set OPENAI_IMAGE_MODEL
+    // in Render's Environment tab — no code change needed.
+    form.append('model', process.env.OPENAI_IMAGE_MODEL || 'gpt-image-2');
     form.append('image', new Blob([imageFile.buffer], { type: imageFile.mimetype || 'image/png' }), 'photo.png');
     if (maskFile) {
       form.append('mask', new Blob([maskFile.buffer], { type: maskFile.mimetype || 'image/png' }), 'mask.png');
